@@ -72,23 +72,19 @@ alias gst="git stash"
 alias gs="git status"
 alias gss="git status -s"
 
-# Restore the alias's hidden arguments for Git's fetch completion.
-_git_fetch_origin() {
-    local -a words=(git fetch origin "${words[@]:1}")
+# Restore the alias's hidden arguments for Git's completion functions.
+_git_complete_origin() {
+    local subcommand="${1}"
+    local -a words=(git "${subcommand}" origin "${words[@]:1}")
     local cword=$((cword + 2))
     local __git_cmd_idx=1
 
-    _git_fetch
+    "_git_${subcommand}"
 }
 
-# Restore the alias's hidden arguments for Git's pull completion.
-_git_pull_origin() {
-    local -a words=(git pull origin "${words[@]:1}")
-    local cword=$((cword + 2))
-    local __git_cmd_idx=1
-
-    _git_pull
-}
+_git_fetch_origin() { _git_complete_origin fetch; }
+_git_pull_origin() { _git_complete_origin pull; }
+_git_push_origin() { _git_complete_origin push; }
 
 # Map each alias to the correct git completion function
 declare -A git_aliases=(
@@ -107,7 +103,7 @@ declare -A git_aliases=(
     [glos]=_git_log
     [gm]=_git_merge
     [gpl]=_git_pull_origin
-    [gpsh]=__git_complete_refs
+    [gpsh]=_git_push_origin
     [gpush]=__git_complete_refs
     [grb]=_git_rebase
     [gst]=_git_stash
