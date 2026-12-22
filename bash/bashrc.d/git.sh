@@ -81,6 +81,15 @@ _git_fetch_origin() {
     _git_fetch
 }
 
+# Restore the alias's hidden arguments for Git's pull completion.
+_git_pull_origin() {
+    local -a words=(git pull origin "${words[@]:1}")
+    local cword=$((cword + 2))
+    local __git_cmd_idx=1
+
+    _git_pull
+}
+
 # Map each alias to the correct git completion function
 declare -A git_aliases=(
     [g]=__git_main
@@ -97,7 +106,7 @@ declare -A git_aliases=(
     [glo]=_git_log
     [glos]=_git_log
     [gm]=_git_merge
-    [gpl]=__git_complete_refs # TODO: figuring out which completion function is appropriate for pull
+    [gpl]=_git_pull_origin
     [gpsh]=__git_complete_refs
     [gpush]=__git_complete_refs
     [grb]=_git_rebase
