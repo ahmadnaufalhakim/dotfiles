@@ -8,6 +8,7 @@ alias gbd="git branch -d"
 alias gbD="git branch -D"
 alias gco="git checkout"
 alias gcb="git checkout -b"
+alias gfo="git fetch origin"
 # Parse \e[38;2;R;G;Bm → #RRGGBB
 _color_hex() {
     local raw="${1//\\[/}"
@@ -71,6 +72,15 @@ alias gst="git stash"
 alias gs="git status"
 alias gss="git status -s"
 
+# Restore the alias's hidden arguments for Git's fetch completion.
+_git_fetch_origin() {
+    local -a words=(git fetch origin "${words[@]:1}")
+    local cword=$((cword + 2))
+    local __git_cmd_idx=1
+
+    _git_fetch
+}
+
 # Map each alias to the correct git completion function
 declare -A git_aliases=(
     [g]=__git_main
@@ -80,6 +90,7 @@ declare -A git_aliases=(
     [gbD]=_git_branch
     [gco]=_git_checkout
     [gcb]=_git_checkout
+    [gfo]=_git_fetch_origin
     [gl]=_git_log
     [gld]=_git_log
     [glds]=_git_log
